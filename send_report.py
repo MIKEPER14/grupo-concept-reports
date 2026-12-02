@@ -53,7 +53,7 @@ def ler_blocos(linhas):
             cabecalho = linhas[i + 2]
             corpo, j = [], i + 3
             while j < len(linhas) and linhas[j] and str(linhas[j][0]).strip():
-                corpo.append([str(c) for c in linhas[j]] + [""] * (11 - len(linhas[j])))
+                corpo.append([str(c) for c in linhas[j]] + [""] * (len(cabecalho) - len(linhas[j])))
                 j += 1
                 if corpo[-1][0] == "Total":
                     break
@@ -68,22 +68,25 @@ def ler_blocos(linhas):
 
 def tabela_mes(bloco, estilo_cab):
     m1, m2 = bloco["marcas"][0], bloco["marcas"][1]
+    estilo_cab = ParagraphStyle("cm", parent=estilo_cab, fontSize=7.5, leading=9)
     cab = [Paragraph(str(c), estilo_cab) for c in bloco["cabecalho"]]
-    dados = [[bloco["titulo"]] + [""] * 10, ["", m1, "", "", "", "", m2, "", "", "", ""], cab] + bloco["linhas"]
-    larguras = [38 * mm] + [24 * mm, 27 * mm, 16 * mm, 24 * mm, 24 * mm] * 2
-    t = Table(dados, colWidths=larguras, rowHeights=[8 * mm, 7 * mm, 11 * mm] + [6.5 * mm] * len(bloco["linhas"]))
+    k = (len(bloco["cabecalho"]) - 1) // 2  # colunas por marca (6 com o investimento diário atual)
+    dados = [[bloco["titulo"]] + [""] * (2 * k), [""] + [m1] + [""] * (k - 1) + [m2] + [""] * (k - 1), cab] + bloco["linhas"]
+    por_marca = {"Leads": 13, "Custo por lead": 20, "Taxa de conversão": 20, "Cliques (sessões no orgânico)": 22}
+    larguras = [30 * mm] + [por_marca.get(str(c), 23) * mm for c in bloco["cabecalho"][1:]]
+    t = Table(dados, colWidths=larguras, rowHeights=[8 * mm, 7 * mm, 12 * mm] + [6.5 * mm] * len(bloco["linhas"]))
     ult = len(dados) - 1
     st = [
         ("SPAN", (0, 0), (-1, 0)), ("BACKGROUND", (0, 0), (-1, 0), NAVY), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("FONTNAME", (0, 0), (-1, 1), "Helvetica-Bold"), ("FONTSIZE", (0, 0), (-1, 1), 10),
-        ("SPAN", (1, 1), (5, 1)), ("SPAN", (6, 1), (10, 1)), ("TEXTCOLOR", (1, 1), (-1, 1), colors.white),
+        ("SPAN", (1, 1), (k, 1)), ("SPAN", (k + 1, 1), (2 * k, 1)), ("TEXTCOLOR", (1, 1), (-1, 1), colors.white),
         ("ALIGN", (0, 0), (-1, 2), "CENTER"), ("ALIGN", (1, 3), (-1, -1), "CENTER"), ("ALIGN", (0, 2), (0, -1), "LEFT"),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("FONTSIZE", (0, 3), (-1, -1), 9),
         ("BACKGROUND", (0, 2), (0, 2), CINZA), ("BACKGROUND", (0, ult), (0, ult), CINZA_TOTAL),
         ("FONTNAME", (0, ult), (-1, ult), "Helvetica-Bold"),
         ("LINEBELOW", (0, 3), (-1, ult - 1), 0.25, colors.HexColor("#DDDDDD")),
     ]
-    for marca, (c0, c1) in ((m1, (1, 5)), (m2, (6, 10))):
+    for marca, (c0, c1) in ((m1, (1, k)), (m2, (k + 1, 2 * k))):
         principal, claro, total = MARCAS.get(marca, ("#555555", "#DDDDDD", "#BBBBBB"))
         st += [("BACKGROUND", (c0, 1), (c1, 1), colors.HexColor(principal)),
                ("BACKGROUND", (c0, 2), (c1, 2), colors.HexColor(claro)),
@@ -195,7 +198,8 @@ def gerar_pdf(dados, destino):
         if n and n % 2 == 0:
             el.append(PageBreak())
         el += [tabela_mes(bloco, cab), Spacer(1, 6 * mm)]
-    el.append(Paragraph("Taxa de conversão = leads ÷ cliques (no orgânico, leads ÷ sessões orgânicas do GA4).", nota))
+    el.append(Paragraph("Taxa de conversão = leads ÷ cliques (no orgânico, leads ÷ sessões orgânicas do GA4). "
+                        "Investimento diário atual = orçamento diário das campanhas ativas à data da atualização (só no mês em curso).", nota))
     cel = ParagraphStyle("k", fontName="Helvetica", fontSize=8.5, leading=10)
     if dados.get("quality_rows"):
         el += [PageBreak(), Paragraph("Qualidade e origem das leads", h2)]
@@ -227,8 +231,10 @@ def corpo_email(dados, assinatura):
     for b in blocos:
         tot = b["linhas"][-1]
         mes = b["titulo"].split("·")[0].strip()
-        linhas.append((mes, b["marcas"][0], tot[1], tot[3]))
-        linhas.append((mes, b["marcas"][1], tot[6], tot[8]))
+        cab = [str(c) for c in b["cabecalho"]]
+        k, il = (len(cab) - 1) // 2, cab.index("Leads")  # posição das leads dentro de cada marca
+        linhas.append((mes, b["marcas"][0], tot[1], tot[il]))
+        linhas.append((mes, b["marcas"][1], tot[1 + k], tot[il + k]))
     texto = [f"Bom dia,", "",
              f"Segue em anexo o report semanal de leads de franchising do Grupo Concept, com dados de {periodo}.", ""]
     texto += [f"- {m} · {marca}: {inv} de investimento, {leads} leads" for m, marca, inv, leads in linhas]

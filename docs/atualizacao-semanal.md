@@ -73,15 +73,20 @@ do report atualizada até domingo e gravar `data/report.json` neste repositório
 9. **Mês novo.** Se o fim do período entrar num mês sem bloco na aba Report, correr
    `python tools/add_month_block.py AAAA MM LINHA` (linha = início do último bloco + 10) e enviar
    os dois JSON gerados em `out/` (primeiro o de formato, depois o de valores).
+9b. **Investimento diário atual.** Colunas C e I do bloco do mês em curso: soma dos orçamentos diários das
+    campanhas ativas por marca e origem (Meta: `adset_daily_budget` em cêntimos dos conjuntos com
+    `adset_effective_status` ACTIVE; Google Ads: `budget_amount` das campanhas ENABLED; LinkedIn:
+    `campaign_daily_budget_amount` das campanhas ACTIVE; usar `date_preset` `last_3dT` e `force_refresh`).
+    Os blocos de meses anteriores ficam a 0.
 9a. **Qualidade das leads.** A aba `Qualidade das leads` calcula-se sozinha (total, válidas, por verificar
     e spam, por origem e por mês). Num mês novo, inserir uma linha antes do Total da tabela mensal,
     copiar as fórmulas da linha anterior e pôr o primeiro dia do mês na coluna K (oculta).
-10. **Verificar.** Reler `Report!A1:K` e `Curva de leads!A:E`: sem erros (`#REF!`, `#N/A`, ...),
+10. **Verificar.** Reler `Report!A1:M` e `Curva de leads!A:E`: sem erros (`#REF!`, `#N/A`, ...),
     a soma das leads dos blocos igual ao número de linhas da aba Leads, e a última data da curva
     igual ao fim do período.
 11. **Gravar `data/report.json`** e fazer commit e push para `main`:
     - `period_start`, `period_end`, `updated_at` em `AAAA-MM-DD`
-    - `report_rows`: os valores de `Report!A1:K` tal como aparecem na folha
+    - `report_rows`: os valores de `Report!A1:M` tal como aparecem na folha
     - `curve`: uma linha por dia `["AAAA-MM-DD", válidas acumuladas, spam acumulado]`
     - `quality_rows`: os valores de `Qualidade das leads!A1:I` tal como aparecem (as duas tabelas,
       com a linha vazia entre elas); o total tem de bater com o número de linhas da aba Leads
