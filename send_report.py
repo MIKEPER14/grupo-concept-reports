@@ -211,7 +211,8 @@ def gerar_pdf(dados, destino):
         el += [PageBreak(), Paragraph("Keywords do Google", h2),
                tabela_simples(dados["keywords_ads"], [80 * mm, 62 * mm, 30 * mm, 22 * mm, 28 * mm, 28 * mm, 23 * mm], cab, cel),
                Paragraph("As conversões do Google Ads contam visitas à página de obrigado, por isso incluem spam. "
-                         "As campanhas Performance Max não têm keywords.", nota)]
+                         "As campanhas Performance Max não têm keywords. As linhas (sem keyword atribuída) são a diferença entre o total "
+                         "da campanha de pesquisa e a soma das suas keywords.", nota)]
     if dados.get("keywords_organic"):
         el += [PageBreak(), Paragraph("Pesquisa orgânica no Google", h2),
                tabela_simples(dados["keywords_organic"], [40 * mm, 110 * mm, 30 * mm, 30 * mm, 30 * mm], cab, cel),

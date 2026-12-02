@@ -42,6 +42,9 @@ do report atualizada até domingo e gravar `data/report.json` neste repositório
    - Google Ads: `campaign, keyword_text, keyword_match_type, spend, impressions, clicks, conversions`
      desde o início do período; ordenar por conversões e depois por cliques; só linhas com cliques.
      As campanhas Performance Max vêm sem keyword: ficam numa linha "(Performance Max · sem keywords)".
+     As keywords não somam o total das campanhas de pesquisa: pedir também `campaign, spend, clicks, conversions`
+     e acrescentar por campanha uma linha "(sem keyword atribuída)" com a diferença, para o Total bater
+     com a aba `Dados Google Ads`.
    - Search Console: `site, query, clicks, impressions, position`; 10 pesquisas por marca, por cliques
      e depois por impressões. Atualizar as datas nos dois títulos.
 6. **Leads.** Acrescentar as leads novas do registo (ignorar linhas sem nome). Colunas:
