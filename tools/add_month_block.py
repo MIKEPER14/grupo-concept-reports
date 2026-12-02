@@ -38,6 +38,8 @@ def main(ano, mes, top):
                 inv, cli = soma("Dados Meta", "D"), soma("Dados Meta", "F")
             elif origem == "Google Adwords":
                 inv, cli = soma("Dados Google Ads", "D"), soma("Dados Google Ads", "F")
+            elif origem == "LinkedIn":
+                inv, cli = soma("Dados LinkedIn", "D"), soma("Dados LinkedIn", "F")
             elif origem == "Orgânico":
                 cli = soma("Dados GA4", "D", "B")
             leads = f"=COUNTIFS(Leads!$B:$B;{marca};Leads!$D:$D;$A{r};Leads!$A:$A;\">=\"&{s};Leads!$A:$A;\"<\"&({e}+1))"

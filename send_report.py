@@ -92,6 +92,70 @@ def tabela_mes(bloco, estilo_cab):
     return t
 
 
+def separar_tabelas(linhas):
+    """Divide uma grelha em tabelas, usando as linhas vazias como separador."""
+    tabelas, atual = [], []
+    for linha in linhas:
+        if any(str(c).strip() for c in linha):
+            atual.append([str(c) for c in linha])
+        elif atual:
+            tabelas.append(atual)
+            atual = []
+    return tabelas + ([atual] if atual else [])
+
+
+def tabela_qualidade(linhas, estilo_cab):
+    """Tabela da aba 'Qualidade das leads': título, marcas, cabeçalho, linhas e total (9 colunas)."""
+    linhas = [l + [""] * (9 - len(l)) for l in linhas]
+    m1, m2 = linhas[1][1], linhas[1][5]
+    cab = [Paragraph(c, estilo_cab) for c in linhas[2]]
+    dados = [[linhas[0][0]] + [""] * 8, ["", m1, "", "", "", m2, "", "", ""], cab] + linhas[3:]
+    t = Table(dados, colWidths=[45 * mm] + [27 * mm] * 8, rowHeights=[8 * mm, 7 * mm, 8 * mm] + [6.5 * mm] * (len(dados) - 3))
+    tot = next((i for i, l in enumerate(dados) if i > 2 and l[0] == "Total"), len(dados) - 1)
+    st = [
+        ("SPAN", (0, 0), (-1, 0)), ("BACKGROUND", (0, 0), (-1, 0), NAVY), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTNAME", (0, 0), (-1, 1), "Helvetica-Bold"), ("FONTSIZE", (0, 0), (-1, 1), 10),
+        ("SPAN", (1, 1), (4, 1)), ("SPAN", (5, 1), (8, 1)), ("TEXTCOLOR", (1, 1), (-1, 1), colors.white),
+        ("ALIGN", (0, 0), (-1, 2), "CENTER"), ("ALIGN", (1, 3), (-1, -1), "CENTER"), ("ALIGN", (0, 2), (0, -1), "LEFT"),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("FONTSIZE", (0, 3), (-1, -1), 9),
+        ("BACKGROUND", (0, 2), (0, 2), CINZA), ("BACKGROUND", (0, tot), (0, tot), CINZA_TOTAL),
+        ("FONTNAME", (0, tot), (-1, tot), "Helvetica-Bold"),
+        ("LINEBELOW", (0, 3), (-1, tot - 1), 0.25, colors.HexColor("#DDDDDD")),
+    ]
+    if tot < len(dados) - 1:  # linha de percentagens por baixo do total
+        st += [("FONTNAME", (0, tot + 1), (-1, -1), "Helvetica-Oblique"), ("TEXTCOLOR", (0, tot + 1), (-1, -1), colors.HexColor("#555555"))]
+    for marca, (c0, c1) in ((m1, (1, 4)), (m2, (5, 8))):
+        principal, claro, total = MARCAS.get(marca, ("#555555", "#DDDDDD", "#BBBBBB"))
+        st += [("BACKGROUND", (c0, 1), (c1, 1), colors.HexColor(principal)),
+               ("BACKGROUND", (c0, 2), (c1, 2), colors.HexColor(claro)),
+               ("BACKGROUND", (c0, tot), (c1, tot), colors.HexColor(total)),
+               ("TEXTCOLOR", (c1, 3), (c1, tot - 1), colors.HexColor("#CC4033")),   # coluna de spam
+               ("TEXTCOLOR", (c0 + 1, 3), (c0 + 1, tot - 1), colors.HexColor("#33994D"))]  # coluna de válidas
+    t.setStyle(TableStyle(st))
+    return t
+
+
+def tabela_simples(linhas, larguras, estilo_cab, estilo_cel):
+    """Tabela com título na primeira linha e cabeçalho na segunda (keywords)."""
+    n = len(larguras)
+    linhas = [(l + [""] * n)[:n] for l in linhas]
+    dados = [[linhas[0][0]] + [""] * (n - 1), [Paragraph(c, estilo_cab) for c in linhas[1]]]
+    dados += [[Paragraph(l[0], estilo_cel), Paragraph(l[1], estilo_cel)] + l[2:] for l in linhas[2:]]
+    t = Table(dados, colWidths=larguras, repeatRows=2)
+    st = [
+        ("SPAN", (0, 0), (-1, 0)), ("BACKGROUND", (0, 0), (-1, 0), NAVY), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"), ("FONTSIZE", (0, 0), (-1, 0), 9.5),
+        ("BACKGROUND", (0, 1), (-1, 1), CINZA), ("ALIGN", (2, 1), (-1, -1), "CENTER"),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("FONTSIZE", (0, 2), (-1, -1), 8.5),
+        ("TOPPADDING", (0, 1), (-1, -1), 2.2), ("BOTTOMPADDING", (0, 1), (-1, -1), 2.2),
+        ("LINEBELOW", (0, 2), (-1, -1), 0.25, colors.HexColor("#DDDDDD")),
+    ]
+    if linhas[-1][0] == "Total":
+        st += [("BACKGROUND", (0, len(dados) - 1), (-1, -1), CINZA_TOTAL), ("FONTNAME", (0, len(dados) - 1), (-1, -1), "Helvetica-Bold")]
+    t.setStyle(TableStyle(st))
+    return t
+
+
 def grafico(curva):
     datas = [dt.date.fromisoformat(d) for d, _, _ in curva]
     fig, ax = plt.subplots(figsize=(11, 4.6), dpi=150)
@@ -126,12 +190,29 @@ def gerar_pdf(dados, destino):
                             topMargin=12 * mm, bottomMargin=10 * mm,
                             title=f"Report de leads franchising Grupo Concept · {periodo}", author="Digital Xperience")
     el = [Paragraph("Report de leads franchising Grupo Concept", titulo),
-          Paragraph(f"Período: {periodo} · Fontes: Meta Ads, Google Ads, GA4 e registo de leads.", sub)]
+          Paragraph(f"Período: {periodo} · Fontes: Meta Ads, Google Ads, LinkedIn Ads, GA4, Search Console e registo de leads.", sub)]
     for n, bloco in enumerate(ler_blocos(dados["report_rows"])):
         if n and n % 2 == 0:
             el.append(PageBreak())
         el += [tabela_mes(bloco, cab), Spacer(1, 6 * mm)]
     el.append(Paragraph("Taxa de conversão = leads ÷ cliques (no orgânico, leads ÷ sessões orgânicas do GA4).", nota))
+    cel = ParagraphStyle("k", fontName="Helvetica", fontSize=8.5, leading=10)
+    if dados.get("quality_rows"):
+        el += [PageBreak(), Paragraph("Qualidade e origem das leads", h2)]
+        for t in separar_tabelas(dados["quality_rows"]):
+            el += [tabela_qualidade(t, cab), Spacer(1, 6 * mm)]
+        el.append(Paragraph("Válidas: contacto confirmado ou coerente. Por verificar: ainda sem validação da equipa "
+                            "(inclui leads dos formulários Meta e LinkedIn sem linha no registo). Spam / teste: contactos falsos ou testes.", nota))
+    if dados.get("keywords_ads"):
+        el += [PageBreak(), Paragraph("Keywords do Google", h2),
+               tabela_simples(dados["keywords_ads"], [80 * mm, 62 * mm, 30 * mm, 22 * mm, 28 * mm, 28 * mm, 23 * mm], cab, cel),
+               Paragraph("As conversões do Google Ads contam visitas à página de obrigado, por isso incluem spam. "
+                         "As campanhas Performance Max não têm keywords.", nota)]
+    if dados.get("keywords_organic"):
+        el += [PageBreak(), Paragraph("Pesquisa orgânica no Google", h2),
+               tabela_simples(dados["keywords_organic"], [40 * mm, 110 * mm, 30 * mm, 30 * mm, 30 * mm], cab, cel),
+               Paragraph("O Search Console não associa pesquisas a leads e oculta parte das pesquisas; a tabela mostra "
+                         "as pesquisas que trazem tráfego orgânico aos sites de franchising.", nota)]
     if dados.get("curve"):
         el += [PageBreak(), Paragraph("Curva de captação de leads (acumulado)", h2),
                Image(grafico(dados["curve"]), width=265 * mm, height=265 * mm * 4.6 / 11),

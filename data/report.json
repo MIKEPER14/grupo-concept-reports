@@ -1,11 +1,11 @@
 {
  "sheet_url": "https://docs.google.com/spreadsheets/d/1mjn_qNvP0_-JEC_Pb516U_yH5kmVUjd43shs5TO1EII/edit",
  "period_start": "2026-10-20",
- "period_end": "2026-11-29",
- "updated_at": "2026-11-30",
+ "period_end": "2026-12-01",
+ "updated_at": "2026-12-02",
  "report_rows": [
   [
-   "Report de leads franchising Grupo Concept · 20 de outubro a 29 de novembro de 2026"
+   "Report de leads franchising Grupo Concept · 20 de outubro a 1 de dezembro de 2026"
   ],
   [
    "Início do período",
@@ -17,11 +17,11 @@
   ],
   [
    "Fim do período",
-   "29/11/2026",
+   "01/12/2026",
    "",
    "Novembro 2026",
    "01/11/2026",
-   "29/11/2026"
+   "30/11/2026"
   ],
   [],
   [
@@ -129,7 +129,7 @@
   ],
   [],
   [
-   "Novembro 2026 · 01/11/2026 a 29/11/2026"
+   "Novembro 2026 · 01/11/2026 a 30/11/2026"
   ],
   [
    "",
@@ -155,24 +155,24 @@
   ],
   [
    "Meta Business",
-   "209,35 €",
-   "476",
+   "221,19 €",
+   "497",
+   "5",
+   "44,24 €",
+   "1,01%",
+   "465,08 €",
+   "444",
    "4",
-   "52,34 €",
-   "0,84%",
-   "434,62 €",
-   "419",
-   "4",
-   "108,66 €",
-   "0,95%"
+   "116,27 €",
+   "0,90%"
   ],
   [
    "Google Adwords",
-   "565,83 €",
-   "966",
-   "29",
-   "19,51 €",
-   "3,00%",
+   "588,33 €",
+   "1 006",
+   "30",
+   "19,61 €",
+   "2,98%",
    "-",
    "-",
    "1",
@@ -195,10 +195,10 @@
   [
    "Orgânico",
    "-",
-   "11",
+   "12",
    "4",
    "-",
-   "36,36%",
+   "33,33%",
    "-",
    "10",
    "2",
@@ -220,16 +220,120 @@
   ],
   [
    "Total",
-   "775,18 €",
-   "1 453",
-   "37",
-   "20,95 €",
-   "2,55%",
-   "434,62 €",
-   "429",
+   "809,52 €",
+   "1 515",
+   "39",
+   "20,76 €",
+   "2,57%",
+   "465,08 €",
+   "454",
    "7",
-   "62,09 €",
-   "1,63%"
+   "66,44 €",
+   "1,54%"
+  ],
+  [],
+  [
+   "Dezembro 2026 · 01/12/2026 a 01/12/2026"
+  ],
+  [
+   "",
+   "BodyConcept",
+   "",
+   "",
+   "",
+   "",
+   "DepilConcept"
+  ],
+  [
+   "Origem",
+   "Investimento",
+   "Cliques (sessões no orgânico)",
+   "Leads",
+   "Custo por lead",
+   "Taxa de conversão",
+   "Investimento",
+   "Cliques (sessões no orgânico)",
+   "Leads",
+   "Custo por lead",
+   "Taxa de conversão"
+  ],
+  [
+   "Meta Business",
+   "12,66 €",
+   "22",
+   "-",
+   "-",
+   "-",
+   "36,54 €",
+   "27",
+   "1",
+   "36,54 €",
+   "3,70%"
+  ],
+  [
+   "Google Adwords",
+   "19,13 €",
+   "35",
+   "-",
+   "-",
+   "-",
+   "8,58 €",
+   "115",
+   "-",
+   "-",
+   "-"
+  ],
+  [
+   "LinkedIn",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "12,29 €",
+   "3",
+   "1",
+   "12,29 €",
+   "33,33%"
+  ],
+  [
+   "Orgânico",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  [
+   "eBook",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  [
+   "Total",
+   "31,79 €",
+   "57",
+   "-",
+   "-",
+   "-",
+   "57,41 €",
+   "145",
+   "2",
+   "28,70 €",
+   "1,38%"
   ]
  ],
  "curve": [
@@ -437,6 +541,494 @@
    "2026-11-29",
    19,
    25
+  ],
+  [
+   "2026-11-30",
+   20,
+   25
+  ],
+  [
+   "2026-12-01",
+   20,
+   25
+  ]
+ ],
+ "quality_rows": [
+  [
+   "Leads por origem e qualidade (período completo do report)"
+  ],
+  [
+   "",
+   "BodyConcept",
+   "",
+   "",
+   "",
+   "DepilConcept"
+  ],
+  [
+   "Origem",
+   "Total",
+   "Válidas",
+   "Por verificar",
+   "Spam / teste",
+   "Total",
+   "Válidas",
+   "Por verificar",
+   "Spam / teste"
+  ],
+  [
+   "Meta Business",
+   "6",
+   "4",
+   "2",
+   "-",
+   "7",
+   "-",
+   "7",
+   "-"
+  ],
+  [
+   "Google Adwords",
+   "36",
+   "8",
+   "5",
+   "23",
+   "1",
+   "1",
+   "-",
+   "-"
+  ],
+  [
+   "LinkedIn",
+   "-",
+   "-",
+   "-",
+   "-",
+   "1",
+   "-",
+   "1",
+   "-"
+  ],
+  [
+   "Orgânico",
+   "6",
+   "4",
+   "-",
+   "2",
+   "3",
+   "3",
+   "-",
+   "-"
+  ],
+  [
+   "eBook",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  [
+   "Total",
+   "48",
+   "16",
+   "7",
+   "25",
+   "12",
+   "4",
+   "8",
+   "-"
+  ],
+  [
+   "% do total",
+   "",
+   "33,3%",
+   "14,6%",
+   "52,1%",
+   "",
+   "33,3%",
+   "66,7%",
+   "0,0%"
+  ],
+  [],
+  [
+   "Leads por mês e qualidade"
+  ],
+  [
+   "",
+   "BodyConcept",
+   "",
+   "",
+   "",
+   "DepilConcept"
+  ],
+  [
+   "Mês",
+   "Total",
+   "Válidas",
+   "Por verificar",
+   "Spam / teste",
+   "Total",
+   "Válidas",
+   "Por verificar",
+   "Spam / teste"
+  ],
+  [
+   "Outubro 2026",
+   "9",
+   "4",
+   "1",
+   "4",
+   "3",
+   "1",
+   "2",
+   "-"
+  ],
+  [
+   "Novembro 2026",
+   "39",
+   "12",
+   "6",
+   "21",
+   "7",
+   "3",
+   "4",
+   "-"
+  ],
+  [
+   "Dezembro 2026",
+   "-",
+   "-",
+   "-",
+   "-",
+   "2",
+   "-",
+   "2",
+   "-"
+  ],
+  [
+   "Total",
+   "48",
+   "16",
+   "7",
+   "25",
+   "12",
+   "4",
+   "8",
+   "-"
+  ]
+ ],
+ "keywords_ads": [
+  [
+   "Google Ads · keywords com mais leads (20/10/2026 a 01/12/2026)"
+  ],
+  [
+   "Keyword",
+   "Campanha",
+   "Correspondência",
+   "Cliques",
+   "Investimento",
+   "Leads (conversões)",
+   "Custo por lead"
+  ],
+  [
+   "(Performance Max · sem keywords)",
+   "1_DX_BC_Max_Perf",
+   "-",
+   "1110",
+   "239,93 €",
+   "26",
+   "9,23 €"
+  ],
+  [
+   "franchising",
+   "2_DX_LX_BC_Leads",
+   "Ampla",
+   "167",
+   "151,00 €",
+   "6",
+   "25,17 €"
+  ],
+  [
+   "franchising",
+   "3_DX_PT_CENTRO_BC_Leads",
+   "Ampla",
+   "14",
+   "18,63 €",
+   "1",
+   "18,63 €"
+  ],
+  [
+   "franchise opportunities 2026",
+   "2_DX_LX_BC_Leads",
+   "Ampla",
+   "45",
+   "47,58 €",
+   "0",
+   "-"
+  ],
+  [
+   "best franchise opportunities",
+   "2_DX_LX_BC_Leads",
+   "Ampla",
+   "21",
+   "23,08 €",
+   "0",
+   "-"
+  ],
+  [
+   "franquia",
+   "2_DX_LX_BC_Leads",
+   "Ampla",
+   "16",
+   "22,79 €",
+   "0",
+   "-"
+  ],
+  [
+   "como abrir um negócio em portugal",
+   "3_DX_PT_CENTRO_BC_Leads",
+   "Ampla",
+   "10",
+   "13,78 €",
+   "0",
+   "-"
+  ],
+  [
+   "best franchise opportunities",
+   "3_DX_PT_CENTRO_BC_Leads",
+   "Ampla",
+   "9",
+   "6,40 €",
+   "0",
+   "-"
+  ],
+  [
+   "franchise opportunities 2026",
+   "3_DX_PT_CENTRO_BC_Leads",
+   "Ampla",
+   "3",
+   "7,81 €",
+   "0",
+   "-"
+  ],
+  [
+   "top 10 franchises",
+   "2_DX_LX_BC_Leads",
+   "Ampla",
+   "2",
+   "2,05 €",
+   "0",
+   "-"
+  ],
+  [
+   "best franchise opportunities",
+   "4_DX_ALG__BC_Leads",
+   "Ampla",
+   "1",
+   "3,11 €",
+   "0",
+   "-"
+  ],
+  [
+   "franchising",
+   "4_DX_ALG__BC_Leads",
+   "Ampla",
+   "1",
+   "2,33 €",
+   "0",
+   "-"
+  ],
+  [
+   "franquia",
+   "3_DX_PT_CENTRO_BC_Leads",
+   "Ampla",
+   "1",
+   "1,79 €",
+   "0",
+   "-"
+  ],
+  [
+   "como abrir um negócio em portugal",
+   "2_DX_LX_BC_Leads",
+   "Ampla",
+   "1",
+   "0,77 €",
+   "0",
+   "-"
+  ],
+  [
+   "(Performance Max · sem keywords)",
+   "2_DX_DEPIL_PMAX",
+   "-",
+   "115",
+   "8,58 €",
+   "0",
+   "-"
+  ],
+  [
+   "Total",
+   "",
+   "",
+   "1516",
+   "549,62 €",
+   "33",
+   "16,66 €"
+  ]
+ ],
+ "keywords_organic": [
+  [
+   "Pesquisa orgânica no Google (Search Console) · pesquisas com mais cliques e impressões (20/10/2026 a 01/12/2026)"
+  ],
+  [
+   "Marca",
+   "Pesquisa",
+   "Cliques",
+   "Impressões",
+   "Posição média"
+  ],
+  [
+   "BodyConcept",
+   "bodyconcept coimbra críticas",
+   "1",
+   "4",
+   "22,8"
+  ],
+  [
+   "BodyConcept",
+   "body concept",
+   "0",
+   "42",
+   "23,1"
+  ],
+  [
+   "BodyConcept",
+   "bodyconcept viseu",
+   "0",
+   "41",
+   "11,4"
+  ],
+  [
+   "BodyConcept",
+   "bodyconcept alcobaça",
+   "0",
+   "27",
+   "10,7"
+  ],
+  [
+   "BodyConcept",
+   "bodyconcept",
+   "0",
+   "19",
+   "40,6"
+  ],
+  [
+   "BodyConcept",
+   "body concept viseu",
+   "0",
+   "17",
+   "12,4"
+  ],
+  [
+   "BodyConcept",
+   "body concept alcobaça",
+   "0",
+   "15",
+   "10,5"
+  ],
+  [
+   "BodyConcept",
+   "bodyconcept aveiro",
+   "0",
+   "12",
+   "54,7"
+  ],
+  [
+   "BodyConcept",
+   "bodyconcept coimbra",
+   "0",
+   "8",
+   "21,8"
+  ],
+  [
+   "BodyConcept",
+   "body concept coimbra",
+   "0",
+   "6",
+   "37,8"
+  ],
+  [
+   "DepilConcept",
+   "estética",
+   "1",
+   "2",
+   "3,5"
+  ],
+  [
+   "DepilConcept",
+   "depilconcept corroios",
+   "0",
+   "21",
+   "10,4"
+  ],
+  [
+   "DepilConcept",
+   "depilconcept viseu",
+   "0",
+   "18",
+   "22,0"
+  ],
+  [
+   "DepilConcept",
+   "depilconcept",
+   "0",
+   "12",
+   "30,9"
+  ],
+  [
+   "DepilConcept",
+   "franquicias depilación láser",
+   "0",
+   "11",
+   "81,8"
+  ],
+  [
+   "DepilConcept",
+   "depil concept logo",
+   "0",
+   "7",
+   "1,0"
+  ],
+  [
+   "DepilConcept",
+   "depilconcept logo",
+   "0",
+   "6",
+   "1,0"
+  ],
+  [
+   "DepilConcept",
+   "depilconcept almada",
+   "0",
+   "4",
+   "20,3"
+  ],
+  [
+   "DepilConcept",
+   "depilconcept boavista",
+   "0",
+   "4",
+   "45,8"
+  ],
+  [
+   "DepilConcept",
+   "depilconcept braga",
+   "0",
+   "4",
+   "33,5"
   ]
  ]
 }

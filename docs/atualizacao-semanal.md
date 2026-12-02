@@ -7,13 +7,18 @@ do report atualizada até domingo e gravar `data/report.json` neste repositório
 ## Ficheiros e contas
 
 - Report (Google Sheets): `1mjn_qNvP0_-JEC_Pb516U_yH5kmVUjd43shs5TO1EII`
-  - Abas: `Report`, `Curva de leads`, `Dados Meta`, `Dados Google Ads`, `Dados GA4`, `Leads`
+  - Abas: `Report`, `Qualidade das leads`, `Keywords Google`, `Curva de leads`, `Dados Meta`,
+    `Dados Google Ads`, `Dados GA4`, `Dados LinkedIn`, `Leads`
 - Registo de leads (Google Sheets, só leitura): `1lfTdEZlUaSkEypMJUEfNHT3ZqYJbZS2F1uIgshTQmnQ`
   - Abas: `Body Concept` e `Depil Concept`; datas em formato americano (`11/16/26 04:34PM`)
 - Leitura e escrita das folhas: Zapier, app Google Sheets, pedidos diretos à API
   (`_zap_raw_request`), ligação "Google Sheets dx.mikeper@gmail.com #2".
 - Windsor:
-  - Google Ads: conector `google_ads`, conta `983-032-9669` (só BodyConcept)
+  - Google Ads: conector `google_ads`, conta `983-032-9669` (campanhas com `DEPIL` no nome → DepilConcept;
+    as restantes → BodyConcept)
+  - LinkedIn: conector `linkedin`, conta `514108302` (campanhas com `[DC]` → DepilConcept; `[BC]` → BodyConcept)
+  - Search Console: conector `searchconsole`, sites `https://franchising.bodyconcept.pt/` e
+    `https://franchising.depilconcept.pt/`
   - GA4: conector `googleanalytics4`, contas `559326223` (Body Concept) e `559332522` (Depil Concept)
   - Meta: conector `facebook`, filtro `account_name = "Franchising BC e DC"`
 
@@ -29,6 +34,16 @@ do report atualizada até domingo e gravar `data/report.json` neste repositório
    dias em falta, marca BodyConcept. Se uma campanha mudou de nome, atualizar o nome nas linhas antigas.
 5. **Dados GA4** (`date, account_name, session_source_medium, sessions`, filtro `organic`):
    acrescentar só linhas de origem orgânica.
+5a. **Dados LinkedIn** (`date, campaign, spend, impressions, clicks, oneclickleads`): acrescentar os dias em
+   falta à aba `Dados LinkedIn` (mesmas colunas da aba `Dados Meta`). Se o LinkedIn indicar leads
+   (`oneclickleads` > 0) sem linha no registo, acrescentar à aba Leads "Lead formulário LinkedIn (n)",
+   canal `LinkedIn`, Por verificar.
+5b. **Keywords Google** (aba `Keywords Google`, valores do período completo, reescritos todas as semanas):
+   - Google Ads: `campaign, keyword_text, keyword_match_type, spend, impressions, clicks, conversions`
+     desde o início do período; ordenar por conversões e depois por cliques; só linhas com cliques.
+     As campanhas Performance Max vêm sem keyword: ficam numa linha "(Performance Max · sem keywords)".
+   - Search Console: `site, query, clicks, impressions, position`; 10 pesquisas por marca, por cliques
+     e depois por impressões. Atualizar as datas nos dois títulos.
 6. **Leads.** Acrescentar as leads novas do registo (ignorar linhas sem nome). Colunas:
    data e hora, marca, nome, canal, qualidade, concelho.
    - **Canal:** cruzar a hora da lead com as visitas a `/obrigado/` no GA4
@@ -58,6 +73,9 @@ do report atualizada até domingo e gravar `data/report.json` neste repositório
 9. **Mês novo.** Se o fim do período entrar num mês sem bloco na aba Report, correr
    `python tools/add_month_block.py AAAA MM LINHA` (linha = início do último bloco + 10) e enviar
    os dois JSON gerados em `out/` (primeiro o de formato, depois o de valores).
+9a. **Qualidade das leads.** A aba `Qualidade das leads` calcula-se sozinha (total, válidas, por verificar
+    e spam, por origem e por mês). Num mês novo, inserir uma linha antes do Total da tabela mensal,
+    copiar as fórmulas da linha anterior e pôr o primeiro dia do mês na coluna K (oculta).
 10. **Verificar.** Reler `Report!A1:K` e `Curva de leads!A:E`: sem erros (`#REF!`, `#N/A`, ...),
     a soma das leads dos blocos igual ao número de linhas da aba Leads, e a última data da curva
     igual ao fim do período.
@@ -65,6 +83,10 @@ do report atualizada até domingo e gravar `data/report.json` neste repositório
     - `period_start`, `period_end`, `updated_at` em `AAAA-MM-DD`
     - `report_rows`: os valores de `Report!A1:K` tal como aparecem na folha
     - `curve`: uma linha por dia `["AAAA-MM-DD", válidas acumuladas, spam acumulado]`
+    - `quality_rows`: os valores de `Qualidade das leads!A1:I` tal como aparecem (as duas tabelas,
+      com a linha vazia entre elas); o total tem de bater com o número de linhas da aba Leads
+    - `keywords_ads`: `Keywords Google!A1:G` até à linha Total; `keywords_organic`: a tabela do
+      Search Console (título, cabeçalho e linhas, colunas A a E)
     - Confirmar com `SO_PDF=1 python send_report.py` que o PDF é gerado sem erros.
 
 ## Se algo falhar
