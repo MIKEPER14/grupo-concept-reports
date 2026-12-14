@@ -1,11 +1,11 @@
 {
  "sheet_url": "https://docs.google.com/spreadsheets/d/1mjn_qNvP0_-JEC_Pb516U_yH5kmVUjd43shs5TO1EII/edit",
  "period_start": "2026-10-20",
- "period_end": "2026-12-09",
- "updated_at": "2026-12-10",
+ "period_end": "2026-12-13",
+ "updated_at": "2026-12-14",
  "report_rows": [
   [
-   "Report de leads franchising Grupo Concept · 20 de outubro a 9 de dezembro de 2026"
+   "Report de leads franchising Grupo Concept · 20 de outubro a 13 de dezembro de 2026"
   ],
   [
    "Início do período",
@@ -18,7 +18,7 @@
   ],
   [
    "Fim do período",
-   "09/12/2026",
+   "13/12/2026",
    "",
    "",
    "Novembro 2026",
@@ -265,7 +265,7 @@
   ],
   [],
   [
-   "Dezembro 2026 · 01/12/2026 a 09/12/2026"
+   "Dezembro 2026 · 01/12/2026 a 13/12/2026"
   ],
   [
    "",
@@ -294,39 +294,39 @@
   ],
   [
    "Meta Business",
-   "86,54 €",
+   "153,87 €",
    "15,00 €",
-   "352",
+   "635",
    "2",
-   "43,27 €",
-   "0,57%",
-   "77,59 €",
-   "8,00 €",
-   "287",
-   "1",
-   "77,59 €",
-   "0,35%"
+   "76,94 €",
+   "0,31%",
+   "131,05 €",
+   "16,00 €",
+   "1 061",
+   "6",
+   "21,84 €",
+   "0,57%"
   ],
   [
    "Google Adwords",
-   "66,74 €",
+   "110,07 €",
    "7,00 €",
-   "139",
-   "4",
-   "16,69 €",
-   "2,88%",
-   "70,09 €",
+   "173",
+   "5",
+   "22,01 €",
+   "2,89%",
+   "102,46 €",
    "7,00 €",
-   "927",
+   "1 675",
    "2",
-   "35,04 €",
-   "0,22%"
+   "51,23 €",
+   "0,12%"
   ],
   [
    "LinkedIn",
+   "115,17 €",
    "-",
-   "-",
-   "-",
+   "49",
    "-",
    "-",
    "-",
@@ -341,16 +341,16 @@
    "Orgânico",
    "-",
    "-",
-   "1",
-   "1",
-   "-",
-   "100,00%",
-   "-",
-   "-",
    "3",
+   "1",
+   "-",
+   "33,33%",
    "-",
    "-",
-   "-"
+   "7",
+   "1",
+   "-",
+   "14,29%"
   ],
   [
    "eBook",
@@ -369,18 +369,18 @@
   ],
   [
    "Total",
-   "153,28 €",
+   "379,10 €",
    "22,00 €",
-   "492",
-   "7",
-   "21,90 €",
-   "1,42%",
-   "214,28 €",
-   "15,00 €",
-   "1 231",
-   "4",
-   "53,57 €",
-   "0,32%"
+   "860",
+   "8",
+   "47,39 €",
+   "0,93%",
+   "300,11 €",
+   "23,00 €",
+   "2 757",
+   "10",
+   "30,01 €",
+   "0,36%"
   ]
  ],
  "curve": [
@@ -637,7 +637,27 @@
   [
    "2026-12-09",
    29,
-   26
+   27
+  ],
+  [
+   "2026-12-10",
+   29,
+   27
+  ],
+  [
+   "2026-12-11",
+   29,
+   27
+  ],
+  [
+   "2026-12-12",
+   32,
+   27
+  ],
+  [
+   "2026-12-13",
+   33,
+   27
   ]
  ],
  "quality_rows": [
@@ -669,17 +689,17 @@
    "4",
    "4",
    "-",
+   "12",
    "7",
-   "4",
-   "3",
+   "5",
    "-"
   ],
   [
    "Google Adwords",
-   "40",
-   "11",
-   "6",
-   "23",
+   "41",
+   "12",
+   "5",
+   "24",
    "3",
    "2",
    "-",
@@ -702,9 +722,9 @@
    "5",
    "-",
    "2",
+   "4",
    "3",
-   "3",
-   "-",
+   "1",
    "-"
   ],
   [
@@ -720,25 +740,25 @@
   ],
   [
    "Total",
-   "55",
-   "20",
-   "10",
-   "25",
-   "14",
+   "56",
+   "21",
    "9",
-   "4",
+   "26",
+   "20",
+   "12",
+   "7",
    "1"
   ],
   [
    "% do total",
    "",
-   "36,4%",
-   "18,2%",
-   "45,5%",
+   "37,5%",
+   "16,1%",
+   "46,4%",
    "",
-   "64,3%",
-   "28,6%",
-   "7,1%"
+   "60,0%",
+   "35,0%",
+   "5,0%"
   ],
   [],
   [
@@ -787,30 +807,30 @@
   ],
   [
    "Dezembro 2026",
-   "7",
-   "4",
-   "3",
-   "-",
-   "4",
+   "8",
+   "5",
    "2",
    "1",
+   "10",
+   "5",
+   "4",
    "1"
   ],
   [
    "Total",
-   "55",
-   "20",
-   "10",
-   "25",
-   "14",
+   "56",
+   "21",
    "9",
-   "4",
+   "26",
+   "20",
+   "12",
+   "7",
    "1"
   ]
  ],
  "keywords_ads": [
   [
-   "Google Ads · keywords com mais leads (20/10/2026 a 09/12/2026)"
+   "Google Ads · keywords com mais leads (20/10/2026 a 13/12/2026)"
   ],
   [
    "Keyword",
@@ -834,19 +854,19 @@
    "franchising",
    "2_DX_LX_BC_Leads",
    "Ampla",
-   "179",
-   "160,51 €",
-   "6",
-   "26,75 €"
+   "183",
+   "163,76 €",
+   "8",
+   "20,47 €"
   ],
   [
    "franchise opportunities 2026",
    "2_DX_LX_BC_Leads",
    "Ampla",
-   "51",
-   "53,74 €",
+   "65",
+   "68,32 €",
    "1",
-   "53,74 €"
+   "68,32 €"
   ],
   [
    "franchising",
@@ -861,8 +881,8 @@
    "best franchise opportunities",
    "2_DX_LX_BC_Leads",
    "Ampla",
-   "23",
-   "23,97 €",
+   "24",
+   "25,61 €",
    "0",
    "-"
   ],
@@ -912,6 +932,15 @@
    "-"
   ],
   [
+   "different franchise options that are currently available",
+   "2_DX_LX_BC_Leads",
+   "Ampla",
+   "2",
+   "1,56 €",
+   "0",
+   "-"
+  ],
+  [
    "best franchise opportunities",
    "4_DX_ALG__BC_Leads",
    "Ampla",
@@ -951,8 +980,8 @@
    "(Performance Max · sem keywords)",
    "2_DX_DEPIL_PMAX",
    "-",
-   "927",
-   "70,09 €",
+   "1675",
+   "102,46 €",
    "0",
    "-"
   ],
@@ -960,10 +989,10 @@
    "(sem keyword atribuída)",
    "2_DX_LX_BC_Leads",
    "-",
-   "560",
-   "214,66 €",
+   "573",
+   "236,95 €",
    "12",
-   "17,89 €"
+   "19,75 €"
   ],
   [
    "(sem keyword atribuída)",
@@ -987,15 +1016,15 @@
    "Total",
    "",
    "",
-   "2980",
-   "873,47 €",
-   "46",
-   "18,99 €"
+   "3762",
+   "949,16 €",
+   "48",
+   "19,77 €"
   ]
  ],
  "keywords_organic": [
   [
-   "Pesquisa orgânica no Google (Search Console) · pesquisas com mais cliques e impressões (20/10/2026 a 09/12/2026)"
+   "Pesquisa orgânica no Google (Search Console) · pesquisas com mais cliques e impressões (20/10/2026 a 13/12/2026)"
   ],
   [
    "Marca",
@@ -1027,17 +1056,17 @@
   ],
   [
    "BodyConcept",
+   "bodyconcept",
+   "0",
+   "30",
+   "37,2"
+  ],
+  [
+   "BodyConcept",
    "bodyconcept alcobaça",
    "0",
    "27",
    "10,7"
-  ],
-  [
-   "BodyConcept",
-   "bodyconcept",
-   "0",
-   "20",
-   "39,4"
   ],
   [
    "BodyConcept",
@@ -1057,8 +1086,15 @@
    "BodyConcept",
    "bodyconcept aveiro",
    "0",
-   "12",
-   "54,7"
+   "14",
+   "53,6"
+  ],
+  [
+   "BodyConcept",
+   "body concept coimbra",
+   "0",
+   "8",
+   "43,0"
   ],
   [
    "BodyConcept",
@@ -1068,25 +1104,18 @@
    "21,8"
   ],
   [
-   "BodyConcept",
-   "body concept coimbra",
-   "0",
-   "6",
-   "37,8"
-  ],
-  [
    "DepilConcept",
    "estética",
    "1",
-   "4",
-   "3,3"
+   "6",
+   "3,2"
   ],
   [
    "DepilConcept",
    "depilconcept viseu",
    "0",
-   "25",
-   "19,0"
+   "32",
+   "20,6"
   ],
   [
    "DepilConcept",
@@ -1111,6 +1140,13 @@
   ],
   [
    "DepilConcept",
+   "depilconcept logo",
+   "0",
+   "8",
+   "1,0"
+  ],
+  [
+   "DepilConcept",
    "depil concept logo",
    "0",
    "7",
@@ -1118,31 +1154,24 @@
   ],
   [
    "DepilConcept",
-   "depilconcept logo",
+   "depilconcept benavente",
    "0",
    "7",
-   "1,0"
+   "8,1"
   ],
   [
    "DepilConcept",
-   "depilconcept almada",
+   "depilconcept tomar",
    "0",
-   "4",
-   "20,3"
-  ],
-  [
-   "DepilConcept",
-   "depilconcept boavista",
-   "0",
-   "4",
-   "45,8"
+   "6",
+   "11,7"
   ],
   [
    "DepilConcept",
    "depilconcept braga",
    "0",
-   "4",
-   "33,5"
+   "5",
+   "31,2"
   ]
  ]
 }
